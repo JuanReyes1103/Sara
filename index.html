@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Esencia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C8A96E;
+    --gold-light: #E8D5A3;
+    --cream: #FAF6EF;
+    --deep: #1A1208;
+    --dark-brown: #2D1F0A;
+    --mid: #5C3D1E;
+    --accent-red: #B52020;
+    --accent-blue: #0A2D6E;
+    --text-main: #2D1F0A;
+    --text-soft: #6B5240;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--text-main);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, #0e0a04 0%, #1e1306 40%, #2a1a08 100%);
+    padding: 3rem 2rem;
+  }
+
+  .hero-track {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image:
+      repeating-linear-gradient(
+        95deg,
+        var(--gold) 0px, var(--gold) 1px,
+        transparent 1px, transparent 60px
+      );
+  }
+
+  .hero-cross {
+    position: absolute;
+    top: 2.5rem;
+    right: 3rem;
+    width: 44px;
+    height: 44px;
+    opacity: 0.55;
+  }
+  .hero-cross::before, .hero-cross::after {
+    content: '';
+    position: absolute;
+    background: var(--gold-light);
+    border-radius: 2px;
+  }
+  .hero-cross::before { width: 4px; height: 44px; left: 50%; transform: translateX(-50%); }
+  .hero-cross::after  { width: 44px; height: 4px; top: 50%; transform: translateY(-50%); }
+
+  .hero-tag {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 200;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero-name {
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    font-weight: 300;
+    color: #FAF6EF;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.6s forwards;
+  }
+  .hero-name span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-line {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 2.2rem auto;
+    opacity: 0;
+    animation: expandLine 1.2s ease 0.9s forwards;
+  }
+
+  .hero-verse {
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--gold-light);
+    text-align: center;
+    max-width: 520px;
+    line-height: 1.7;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.2s forwards;
+  }
+  .hero-verse cite {
+    display: block;
+    font-size: 0.78rem;
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-top: 0.6rem;
+    font-style: normal;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    animation: fadeUp 1s ease 2s forwards;
+  }
+  .hero-scroll span {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .scroll-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: bounce 1.5s ease-in-out infinite;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1.6rem;
+    color: var(--text-main);
+  }
+  .section-title em {
+    color: var(--mid);
+    font-weight: 400;
+  }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 2rem;
+  }
+
+  .body-text {
+    font-size: clamp(1.05rem, 2vw, 1.18rem);
+    line-height: 1.9;
+    color: var(--text-soft);
+    font-weight: 400;
+    max-width: 680px;
+  }
+
+  /* ── FE / DIOS ── */
+  .fe-section {
+    background: linear-gradient(135deg, #0e0a04 0%, #1e1306 100%);
+    max-width: 100%;
+    padding: 0;
+  }
+  .fe-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .fe-text .section-title { color: var(--gold-light); }
+  .fe-text .body-text { color: rgba(250,246,239,0.7); }
+  .fe-text .section-label { color: var(--gold); }
+  .fe-text .divider { background: var(--gold); }
+
+  .fe-cross-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .big-cross {
+    position: relative;
+    width: 100px;
+    height: 140px;
+  }
+  .big-cross::before {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 140px;
+    background: linear-gradient(180deg, var(--gold) 0%, var(--gold-light) 100%);
+    left: 50%; transform: translateX(-50%);
+    border-radius: 3px;
+  }
+  .big-cross::after {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 18px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+    top: 35px;
+    border-radius: 3px;
+  }
+  .cross-glow {
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,169,110,0.18) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* ── VIRTUDES (cards) ── */
+  .virtudes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .virtud-card {
+    border: 0.5px solid rgba(200,169,110,0.3);
+    border-radius: 2px;
+    padding: 2rem 1.5rem;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .virtud-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--gold);
+  }
+  .virtud-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+  }
+
+  .virtud-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: rgba(200,169,110,0.2);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .virtud-name {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+  .virtud-desc {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-soft);
+  }
+
+  /* ── F1 STRIP ── */
+.f1-strip {
+  background: var(--deep);
+  max-width: 100%;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Todo el texto base en blanco */
+.f1-strip,
+.f1-strip p,
+.f1-strip div,
+.f1-strip strong,
+.f1-strip span,
+.f1-strip h2 {
+  color: #FAF6EF;
+}
+
+.f1-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+}
+
+.f1-inner .section-title { 
+  color: #FAF6EF; 
+}
+
+.f1-inner .section-label { 
+  color: var(--gold); 
+}
+
+.f1-inner .body-text { 
+  color: #FAF6EF; 
+}
+
+.f1-inner .divider { 
+  background: var(--gold); 
+}
+
+.drivers-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.driver-card {
+  border: 0.5px solid rgba(200,169,110,0.25);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  color: #FAF6EF;
+}
+
+.driver-card.max { border-top: 2px solid var(--accent-blue); }
+.driver-card.checo { border-top: 2px solid var(--accent-red); }
+
+.driver-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4.5rem;
+  font-weight: 600;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.driver-card.max .driver-num { color: rgba(123,158,224,0.65); }
+.driver-card.checo .driver-num { color: rgba(224,128,128,0.65); }
+
+.driver-label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.driver-card.max .driver-label { color: #7B9EE0; }
+.driver-card.checo .driver-label { color: #E08080; }
+
+.driver-name {
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: #FFFFFF;
+  margin-bottom: 1.2rem;
+}
+
+.driver-traits {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.trait {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.trait-icon {
+  font-size: 1rem;
+  margin-top: 0.2rem;
+}
+
+.trait-blue { color: #7B9EE0; }
+.trait-red { color: #E08080; }
+
+.trait strong {
+  display: block;
+  color: #FFFFFF;
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.trait p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.82);
+}
+
+  /* ── LEER / MÚSICA ── */
+  .duo-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    align-items: start;
+  }
+
+  /* ── QUOTE ── */
+  .quote-section {
+    background: #FAF6EF;
+    text-align: center;
+    padding: 5rem 2rem;
+  }
+  .quote-section blockquote {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.6;
+    max-width: 640px;
+    margin: 0 auto 1rem;
+    color: var(--dark-brown);
+  }
+  .quote-section blockquote::before {
+    content: '\201C';
+    font-size: 5rem;
+    color: var(--gold);
+    line-height: 0;
+    vertical-align: -0.5em;
+    margin-right: 0.1em;
+    font-style: normal;
+  }
+  .quote-attr {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── CIERRE ── */
+  .cierre {
+    background: linear-gradient(160deg, #0e0a04 0%, #1e1306 60%, #2a1a08 100%);
+    text-align: center;
+    padding: 6rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cierre .hero-track { opacity: 0.04; }
+  .cierre-cross {
+    width: 28px; height: 40px;
+    position: relative;
+    margin: 0 auto 2rem;
+  }
+  .cierre-cross::before {
+    content: '';
+    position: absolute;
+    width: 4px; height: 40px;
+    background: var(--gold);
+    left: 50%; transform: translateX(-50%);
+    border-radius: 2px;
+  }
+  .cierre-cross::after {
+    content: '';
+    position: absolute;
+    width: 28px; height: 4px;
+    background: var(--gold);
+    top: 14px;
+    border-radius: 2px;
+  }
+  .cierre h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 300;
+    color: #FAF6EF;
+    margin-bottom: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .cierre p {
+    font-size: 1.1rem;
+    color: rgba(250,246,239,0.6);
+    max-width: 480px;
+    margin: 0 auto 2rem;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+  .cierre-verse {
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 1rem;
+  }
+  .cierre-ref {
+    display: block;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-top: 0.5rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes expandLine {
+    from { opacity: 0; width: 0; }
+    to   { opacity: 1; width: 60px; }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(6px); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .fe-inner, .drivers-row, .duo-section {
+      grid-template-columns: 1fr;
+    }
+    .fe-cross-art { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-track"></div>
+  <div class="hero-cross"></div>
+
+  <p class="hero-tag">Una vida con propósito</p>
+  <h1 class="hero-name">Fe · Mente · <span>Pasión</span></h1>
+  <div class="hero-line"></div>
+  <p class="hero-verse">
+    "Porque yo sé los planes que tengo para vosotros, planes de bienestar y no de calamidad,
+    para daros un futuro y una esperanza."
+    <cite>— Jeremías 29:11</cite>
+  </p>
+
+  <div class="hero-scroll">
+    <span>Descubrir</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+
+<!-- ══════════ QUIEN SOY ══════════ -->
+<section>
+  <div class="reveal">
+    <p class="section-label">Identidad</p>
+    <h2 class="section-title">Una joven<br><em>fuera de lo ordinario</em></h2>
+    <div class="divider"></div>
+    <p class="body-text">
+      Hay personas que al entrar a un cuarto lo cambian todo sin decir una palabra.
+      Tú eres de esas. La serenidad que irradias no nace del azar — nace de una raíz profunda,
+      de horas de lectura, de conversaciones con Dios y de una madurez que muy pocas personas
+      alcanzan con el tiempo, y tú ya tienes a tu edad.
+    </p>
+  </div>
+</section>
+
+
+<!-- ══════════ FE ══════════ -->
+<div class="fe-section">
+  <div class="fe-inner">
+    <div class="fe-text reveal">
+      <p class="section-label">Lo más importante</p>
+      <h2 class="section-title">Anclada<br>en Dios</h2>
+      <div class="divider"></div>
+      <p class="body-text">
+        Tu relación con Dios no es un accesorio — es tu centro de gravedad. Es lo que explica
+        tu paz en la tormenta, tu perspectiva cuando otros se desorientan, tu capacidad
+        de perdonar, de soltar, de seguir adelante con gracia. La fe no te hace ingenua;
+        te hace inamovible.
+      </p>
+    </div>
+    <div class="fe-cross-art reveal">
+      <div style="position:relative; width:150px; height:200px;">
+        <div class="cross-glow"></div>
+        <div class="big-cross"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ VIRTUDES ══════════ -->
+<section>
+  <div class="reveal">
+    <p class="section-label">Quién eres</p>
+    <h2 class="section-title">Las cualidades<br><em>que te definen</em></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="virtudes-grid">
+    <div class="virtud-card reveal">
+      <div class="virtud-num">01</div>
+      <div class="virtud-name">Perseverancia</div>
+      <p class="virtud-desc">No te rindes cuando las cosas se complican. Empujas, ajustas la estrategia, y llegas. Exactamente como los mejores en la pista.</p>
+    </div>
+    <div class="virtud-card reveal">
+      <div class="virtud-num">02</div>
+      <div class="virtud-name">Madurez emocional</div>
+      <p class="virtud-desc">Procesas, reflexionas y respondes en lugar de solo reaccionar. Eso es inteligencia emocional en su forma más pura.</p>
+    </div>
+    <div class="virtud-card reveal">
+      <div class="virtud-num">03</div>
+      <div class="virtud-name">Paz interior</div>
+      <p class="virtud-desc">Hay un silencio contigo que contagia. No es distancia — es certeza. Sabes en quién confías y eso lo cambia todo.</p>
+    </div>
+    <div class="virtud-card reveal">
+      <div class="virtud-num">04</div>
+      <div class="virtud-name">Inteligencia</div>
+      <p class="virtud-desc">Lees, analizas, cuestionas y observas escenarios que otros ni siquiera ven. Tu mente es uno de tus regalos más grandes.</p>
+    </div>
+    <div class="virtud-card reveal">
+      <div class="virtud-num">05</div>
+      <div class="virtud-name">Ejemplo a seguir</div>
+      <p class="virtud-desc">Sin buscarlo, con tu manera de vivir, inspirás a los que te rodean a querer ser mejores versiones de sí mismos.</p>
+    </div>
+    <div class="virtud-card reveal">
+      <div class="virtud-num">06</div>
+      <div class="virtud-name">Centrada</div>
+      <p class="virtud-desc">El ruido del mundo no te mueve de tus valores. Tienes una claridad sobre quién eres que protege tu camino.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ QUOTE ══════════ -->
+<div class="quote-section">
+  <div class="reveal">
+    <blockquote>
+      La fe no elimina las tormentas. Te enseña a caminar sobre el agua.
+    </blockquote>
+    <p class="quote-attr">Una verdad de vida</p>
+  </div>
+</div>
+
+
+<!-- ══════════ F1 ══════════ -->
+<div class="f1-strip">
+  <div class="f1-inner">
+    <div class="reveal">
+      <p class="section-label">Velocidad &amp; Propósito</p>
+      <h2 class="section-title">Lo que la <em style="color:var(--gold);">pista</em><br><span style="color:#FAF6EF;font-weight:300;">enseña de ti</span></h2>
+      <div class="divider"></div>
+      <p class="body-text">
+        En la Fórmula 1 no gana el más rápido del momento — gana quien mantiene la cabeza fría
+        bajo presión extrema, quien confía en su proceso y no pierde el foco. Sara, eso eres tú
+        exactamente. Dos pilotos que admiras lo demuestran de maneras distintas, y en los dos
+        hay algo de ti.
+      </p>
+    </div>
+
+    <div class="drivers-row">
+      <div class="driver-card max reveal">
+        <div class="driver-num">1</div>
+        <div class="driver-label">Red Bull Racing · Holanda</div>
+        <div class="driver-name">Max Verstappen</div>
+
+        <div class="driver-traits">
+          <div class="trait">
+            <span class="trait-icon trait-blue">✦</span>
+            <div>
+              <strong>Mentalidad implacable</strong>
+              <p>Max no negocia con el miedo ni con las opiniones externas. Sabe quién es y no necesita validación. Como tú — tienes una claridad interna que no se tambalea con lo que digan afuera.</p>
+            </div>
+          </div>
+          <div class="trait">
+            <span class="trait-icon trait-blue">✦</span>
+            <div>
+              <strong>Inteligencia táctica</strong>
+              <p>Analiza cada curva antes de entrar. Tú también — procesas, piensas y entonces actúas. Esa madurez de no reaccionar impulsivamente es exactamente lo que hace a Max diferente en pista.</p>
+            </div>
+          </div>
+          <div class="trait">
+            <span class="trait-icon trait-blue">✦</span>
+            <div>
+              <strong>Consistencia sin excusas</strong>
+              <p>Lluvia, presión, adversidad — Max rinde igual. Sara, esa es tu marca también: sigues firme en tus valores sin importar las condiciones que te rodeen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="driver-card checo reveal">
+        <div class="driver-num">11</div>
+        <div class="driver-label">Red Bull Racing · México</div>
+        <div class="driver-name">Checo Pérez</div>
+
+        <div class="driver-traits">
+          <div class="trait">
+            <span class="trait-icon trait-red">✦</span>
+            <div>
+              <strong>Perseverancia genuina</strong>
+              <p>Checo estuvo a punto de salir de la F1 y no se rindió. Encontró su momento y llegó al podio más veces de lo que nadie esperaba. Tú también sabes esperar tu momento con fe.</p>
+            </div>
+          </div>
+          <div class="trait">
+            <span class="trait-icon trait-red">✦</span>
+            <div>
+              <strong>Corazón grande</strong>
+              <p>Es conocido por su calidez, su humildad, por agradecer cada victoria. Tiene éxito y sigue siendo él. Tú tienes ese mismo don — el éxito no te cambia porque estás anclada en algo más grande.</p>
+            </div>
+          </div>
+          <div class="trait">
+            <span class="trait-icon trait-red">✦</span>
+            <div>
+              <strong>Orgullo con propósito</strong>
+              <p>Checo lleva una bandera, una identidad, una raíz. No corre solo por ganar — corre por algo que lo trasciende. Como tú vives: con propósito, no solo con metas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ LEER + MÚSICA ══════════ -->
+<div class="duo-section">
+  <div class="reveal">
+    <p class="section-label">El alimento del alma</p>
+    <h2 class="section-title">Los libros<br><em>que te forman</em></h2>
+    <div class="divider"></div>
+    <p class="body-text">
+      Leer es el hábito secreto de los grandes. Cada libro que abres es una conversación con
+      las mejores mentes de la historia. Y tú, página a página, te conviertes en más.
+      Hay un mundo entero dentro de ti construido de palabras e ideas.
+    </p>
+  </div>
+
+  <div class="reveal">
+    <p class="section-label">El soundtrack de tu vida</p>
+    <h2 class="section-title">Luis Miguel<br><em>&amp; el arte de sentir</em></h2>
+    <div class="divider"></div>
+    <p class="body-text">
+      El Sol de México suena en tu mundo — y tiene sentido. Hay en su música una elegancia,
+      una profundidad emocional, que habla de personas que sienten con intensidad y viven
+      con autenticidad. Como tú.
+    </p>
+  </div>
+</div>
+
+
+<!-- ══════════ CIERRE ══════════ -->
+<div class="cierre">
+  <div class="hero-track"></div>
+  <div class="cierre-cross"></div>
+  <h2 class="reveal">Sigue siendo tú.</h2>
+  <p class="reveal">
+    En un mundo que empuja a encajar, tu mayor acto de valentía es permanecer auténtica,
+    centrada y llena de Dios.
+  </p>
+
+  <p>
+    Srita. Sara he tenido la oportunidad de ver el gran ejemplo que eres, una joven que se esfuerza por ser cada día mejor, perseverancia para conseguir tus metas, lealtad con las personas que te importan, como te lo he comentado en ocasiones pasadas, espero que este año sigas logrando tus metas, me alegra demasiado ver la gran mujer en la que te estás convirtiendo. Sigue enfocada en tu propósito, no te apartes de Papá, él siempre responde, a su tiempo pero lo hace, todo tiene un propósito, sigue irradiando paz, perseverancia, bondad y amabilidad.
+  </p>
+
+  <p>
+    Sigue siendo un gran ejemplo para todos, que nadie apague tu luz, tu autenticidad y el brillo de tus ojos. Te aprecio mucho!!
+  </p>
+
+  <p class="cierre-verse reveal">
+    "Todo lo puedes en Cristo que te fortalece."
+    <cite class="cierre-ref">Filipenses 4:13</cite>
+  </p>
+</div>
+
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
